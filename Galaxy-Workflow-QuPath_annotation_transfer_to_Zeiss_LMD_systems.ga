@@ -1,73 +1,34 @@
 {
     "a_galaxy_workflow": "true",
-    "annotation": "",
+    "annotation": "This workflow transfers QuPath annotations into Zeiss laser microdissection device readable files.",
     "comments": [
         {
             "child_steps": [
-                8
+                0,
+                3,
+                4,
+                6,
+                7
             ],
-            "color": "yellow",
+            "color": "turquoise",
             "data": {
-                "title": "Coregistration and transformation of coordinates"
+                "title": "Teachmarks QuPath and LMD preparation"
             },
-            "id": 2,
+            "id": 0,
             "position": [
-                956.0,
-                127.3
+                0,
+                0
             ],
             "size": [
-                214,
-                391
+                933.2,
+                311.6
             ],
             "type": "frame"
         },
         {
             "child_steps": [
-                16,
-                12,
-                11,
-                14,
-                15
-            ],
-            "color": "orange",
-            "data": {
-                "title": "Combining all individual Zeiss LMD annotation files into a single one"
-            },
-            "id": 5,
-            "position": [
-                1476.3000000000002,
-                80.3
-            ],
-            "size": [
-                850,
-                367
-            ],
-            "type": "frame"
-        },
-        {
-            "child_steps": [
-                13,
-                10
-            ],
-            "color": "lime",
-            "data": {
-                "title": "Plotting for visual control of workflow"
-            },
-            "id": 4,
-            "position": [
-                1197.9,
-                440.2
-            ],
-            "size": [
-                446.2,
-                236
-            ],
-            "type": "frame"
-        },
-        {
-            "child_steps": [
-                5,
-                2
+                2,
+                5
             ],
             "color": "blue",
             "data": {
@@ -79,32 +40,27 @@
                 323.7
             ],
             "size": [
-                569,
-                172
+                571,
+                209
             ],
             "type": "frame"
         },
         {
             "child_steps": [
-                7,
-                6,
-                4,
-                1,
-                3,
-                0
+                8
             ],
-            "color": "turquoise",
+            "color": "yellow",
             "data": {
-                "title": "Teachmarks QuPath and LMD preparation"
+                "title": "Coregistration and transformation of coordinates"
             },
-            "id": 0,
+            "id": 2,
             "position": [
-                0.0,
-                0.0
+                956,
+                127.3
             ],
             "size": [
-                933.2,
-                311.6
+                214,
+                391
             ],
             "type": "frame"
         },
@@ -126,27 +82,72 @@
                 197
             ],
             "type": "frame"
+        },
+        {
+            "child_steps": [
+                10,
+                13
+            ],
+            "color": "lime",
+            "data": {
+                "title": "Plotting for visual control of workflow"
+            },
+            "id": 4,
+            "position": [
+                1197.9,
+                440.2
+            ],
+            "size": [
+                446.2,
+                236
+            ],
+            "type": "frame"
+        },
+        {
+            "child_steps": [
+                11,
+                12,
+                14,
+                15,
+                16
+            ],
+            "color": "orange",
+            "data": {
+                "title": "Combining all individual Zeiss LMD annotation files into a single one"
+            },
+            "id": 5,
+            "position": [
+                1476.3000000000002,
+                80.3
+            ],
+            "size": [
+                850,
+                367
+            ],
+            "type": "frame"
         }
     ],
     "format-version": "0.1",
-    "name": "QuPath to LMD workflow direct teachmark file import and using collections",
+    "help": "See documentation here: https://github.com/SchillingLabProteomics/QuPath_to_LCM",
+    "license": "MIT",
+    "name": "QuPath annotation transfer to Zeiss LMD systems",
     "report": {
         "markdown": "\n# Workflow Execution Report\n\n## Workflow Inputs\n```galaxy\ninvocation_inputs()\n```\n\n## Workflow Outputs\n```galaxy\ninvocation_outputs()\n```\n\n## Workflow\n```galaxy\nworkflow_display()\n```\n"
     },
     "steps": {
         "0": {
-            "annotation": "tsv file from QuPath with Coordinates of Teachmarks in QuPath. Use point annotations and save their coordinates as tsv file. ",
+            "annotation": "tsv file from QuPath with Coordinates of reference points in QuPath. Use point annotations in QuPath and save their coordinates as tsv file. ",
             "content_id": null,
             "errors": null,
             "id": 0,
             "input_connections": {},
             "inputs": [
                 {
-                    "description": "tsv file from QuPath with Coordinates of Teachmarks in QuPath. Use point annotations and save their coordinates as tsv file. ",
-                    "name": "Teachmarks Qupath"
+                    "description": "tsv file from QuPath with Coordinates of reference points in QuPath. Use point annotations in QuPath and save their coordinates as tsv file. ",
+                    "name": "QuPath reference points"
                 }
             ],
-            "label": "Teachmarks Qupath",
+            "label": "QuPath reference points",
             "name": "Input dataset",
             "outputs": [],
             "position": {
@@ -157,23 +158,23 @@
             "tool_state": "{\"optional\": false, \"tag\": null}",
             "tool_version": null,
             "type": "data_input",
-            "uuid": "b2e81517-bf32-4a92-8f1f-b826d0499c22",
+            "uuid": "ed42823a-6d0a-4170-91dc-ca18a9da847d",
             "when": null,
             "workflow_outputs": []
         },
         "1": {
-            "annotation": "txt file with point annotations from Zeiss LMD device\nCaution!: The order of teachmarks has to be the same as for the QuPath teachmarks",
+            "annotation": "txt file with reference point annotations from Zeiss LMD device\nCaution!: The order of reference points has to be the same as for the QuPath teachmarks",
             "content_id": null,
             "errors": null,
             "id": 1,
             "input_connections": {},
             "inputs": [
                 {
-                    "description": "txt file with point annotations from Zeiss LMD device\nCaution!: The order of teachmarks has to be the same as for the QuPath teachmarks",
-                    "name": "Teachmarks LMD"
+                    "description": "txt file with reference point annotations from Zeiss LMD device\nCaution!: The order of reference points has to be the same as for the QuPath teachmarks",
+                    "name": "TeachmarksLMD reference points"
                 }
             ],
-            "label": "Teachmarks LMD",
+            "label": "TeachmarksLMD reference points",
             "name": "Input dataset",
             "outputs": [],
             "position": {
@@ -184,19 +185,19 @@
             "tool_state": "{\"optional\": false, \"tag\": null}",
             "tool_version": null,
             "type": "data_input",
-            "uuid": "3d1c442c-0e03-471e-ae67-bea23dcca6c5",
+            "uuid": "c7c52eb4-04f8-48e3-b17c-2e2e07d714d1",
             "when": null,
             "workflow_outputs": []
         },
         "2": {
-            "annotation": "Annotations from QuPath in GeoJSON file as collection (list)",
+            "annotation": "Annotations from QuPath in GeoJSON file format (via groovy script), uploaded as Galaxy collection (list)",
             "content_id": null,
             "errors": null,
             "id": 2,
             "input_connections": {},
             "inputs": [
                 {
-                    "description": "Annotations from QuPath in GeoJSON file as collection (list)",
+                    "description": "Annotations from QuPath in GeoJSON file format (via groovy script), uploaded as Galaxy collection (list)",
                     "name": "Qupath Geojson (collection)"
                 }
             ],
@@ -208,10 +209,10 @@
                 "top": 365.4497743138484
             },
             "tool_id": null,
-            "tool_state": "{\"optional\": false, \"tag\": null, \"collection_type\": \"list\", \"fields\": null}",
+            "tool_state": "{\"optional\": false, \"tag\": null, \"collection_type\": \"list\", \"fields\": null, \"column_definitions\": null}",
             "tool_version": null,
             "type": "data_collection_input",
-            "uuid": "38d75ef8-31fe-4251-b974-5b8fff4cbab9",
+            "uuid": "584042f8-20d2-4666-8856-9c0377a463de",
             "when": null,
             "workflow_outputs": []
         },
@@ -242,9 +243,10 @@
             "post_job_actions": {},
             "tool_id": "Cut1",
             "tool_state": "{\"columnList\": \"c1,c2\", \"delimiter\": \"T\", \"input\": {\"__class__\": \"ConnectedValue\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
+            "tool_uuid": null,
             "tool_version": "1.0.2",
             "type": "tool",
-            "uuid": "18b16373-1a0f-4848-94f3-fe04bc8e8bf5",
+            "uuid": "61c249ee-bee6-4cd2-970d-ee5ad3ce3749",
             "when": null,
             "workflow_outputs": []
         },
@@ -281,15 +283,16 @@
                 "tool_shed": "toolshed.g2.bx.psu.edu"
             },
             "tool_state": "{\"find_and_replace\": [{\"__index__\": 0, \"find_pattern\": \"Type\", \"replace_pattern\": \".\", \"is_regex\": true, \"global\": true, \"caseinsensitive\": true, \"wholewords\": true, \"skip_first_line\": false, \"searchwhere\": {\"searchwhere_select\": \"line\", \"__current_case__\": 0}}, {\"__index__\": 1, \"find_pattern\": \"Color\", \"replace_pattern\": \"x\", \"is_regex\": true, \"global\": true, \"caseinsensitive\": true, \"wholewords\": true, \"skip_first_line\": false, \"searchwhere\": {\"searchwhere_select\": \"line\", \"__current_case__\": 0}}, {\"__index__\": 2, \"find_pattern\": \"Thickness\", \"replace_pattern\": \"y\", \"is_regex\": true, \"global\": true, \"caseinsensitive\": true, \"wholewords\": true, \"skip_first_line\": false, \"searchwhere\": {\"searchwhere_select\": \"line\", \"__current_case__\": 0}}, {\"__index__\": 3, \"find_pattern\": \",\", \"replace_pattern\": \"\\\\t\", \"is_regex\": true, \"global\": true, \"caseinsensitive\": false, \"wholewords\": false, \"skip_first_line\": false, \"searchwhere\": {\"searchwhere_select\": \"line\", \"__current_case__\": 0}}], \"infile\": {\"__class__\": \"ConnectedValue\"}, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_uuid": null,
             "tool_version": "9.5+galaxy2",
             "type": "tool",
-            "uuid": "693d6a7b-34ce-4f6f-9d23-1abd4ecee873",
+            "uuid": "154b1594-6d3f-4169-a5d6-05afff0abb0b",
             "when": null,
             "workflow_outputs": []
         },
         "5": {
-            "annotation": "Extracts coorddinates of QuPath annotations and outputs them as tabular file",
-            "content_id": "toolshed.g2.bx.psu.edu/repos/galaxyp/qupath_roi_splitter/qupath_roi_splitter/0.3.2+galaxy0",
+            "annotation": "Extracts coordinates of QuPath annotations and outputs them as tabular file",
+            "content_id": "toolshed.g2.bx.psu.edu/repos/galaxyp/qupath_roi_splitter/qupath_roi_splitter/0.3.3+galaxy0",
             "errors": null,
             "id": 5,
             "input_connections": {
@@ -304,6 +307,10 @@
             "outputs": [
                 {
                     "name": "output_txts",
+                    "type": "input"
+                },
+                {
+                    "name": "output_imgs",
                     "type": "input"
                 }
             ],
@@ -320,22 +327,23 @@
                     "output_name": "output_txts"
                 }
             },
-            "tool_id": "toolshed.g2.bx.psu.edu/repos/galaxyp/qupath_roi_splitter/qupath_roi_splitter/0.3.2+galaxy0",
+            "tool_id": "toolshed.g2.bx.psu.edu/repos/galaxyp/qupath_roi_splitter/qupath_roi_splitter/0.3.3+galaxy0",
             "tool_shed_repository": {
-                "changeset_revision": "6a8cf86fd3b7",
+                "changeset_revision": "7aced6639bc6",
                 "name": "qupath_roi_splitter",
                 "owner": "galaxyp",
                 "tool_shed": "toolshed.g2.bx.psu.edu"
             },
-            "tool_state": "{\"input_collection\": {\"__class__\": \"ConnectedValue\"}, \"optional\": {\"fill\": false, \"all\": false, \"img\": false}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "0.3.2+galaxy0",
+            "tool_state": "{\"input_collection\": {\"__class__\": \"ConnectedValue\"}, \"optional\": {\"fill\": false, \"all\": false, \"img\": true}, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_uuid": null,
+            "tool_version": "0.3.3+galaxy0",
             "type": "tool",
-            "uuid": "690e7dd6-03f3-4b02-af66-6934934993c7",
+            "uuid": "f7ae0ff6-26c3-41f7-ad27-c00bc0067628",
             "when": null,
             "workflow_outputs": []
         },
         "6": {
-            "annotation": "keeps only lines starting with a dot - they contain the coordinates of the teachmark points and the x and y header line (generated with the replace tool before)",
+            "annotation": "keeps only lines starting with a dot - they contain the coordinates of the reference points and the x and y header line (generated with the replace tool before)",
             "content_id": "Grep1",
             "errors": null,
             "id": 6,
@@ -361,9 +369,10 @@
             "post_job_actions": {},
             "tool_id": "Grep1",
             "tool_state": "{\"input\": {\"__class__\": \"ConnectedValue\"}, \"invert\": \"\", \"keep_header\": false, \"pattern\": \"^\\\\.\", \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_uuid": null,
             "tool_version": "1.0.4",
             "type": "tool",
-            "uuid": "78f80310-15df-4f7f-8cda-c1218fe29ee3",
+            "uuid": "0dd663f3-43ac-42ca-a8c9-00170838b0a1",
             "when": null,
             "workflow_outputs": []
         },
@@ -394,14 +403,15 @@
             "post_job_actions": {},
             "tool_id": "Cut1",
             "tool_state": "{\"columnList\": \"c2,c3\", \"delimiter\": \"T\", \"input\": {\"__class__\": \"ConnectedValue\"}, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_uuid": null,
             "tool_version": "1.0.2",
             "type": "tool",
-            "uuid": "55308352-3b9a-477d-ab85-63232ffe54af",
+            "uuid": "aa9b33f9-ec86-467b-a756-bf9fda96b6b7",
             "when": null,
             "workflow_outputs": []
         },
         "8": {
-            "annotation": "Teachmarks from Qupath and LMD are used to calculate transformation matrix for registration of coordinates between them. Then the coordinates of the QuPath annotations are transformed  into the LMD coordinate system.",
+            "annotation": "Reference points from Qupath and LMD are used to calculate transformation matrix for registration of coordinates between them. Then the coordinates of the QuPath annotations are transformed  into the LMD coordinate system.",
             "content_id": "toolshed.g2.bx.psu.edu/repos/imgteam/landmark_registration/ip_landmark_registration/0.1.0-2",
             "errors": null,
             "id": 8,
@@ -440,21 +450,22 @@
             "post_job_actions": {},
             "tool_id": "toolshed.g2.bx.psu.edu/repos/imgteam/landmark_registration/ip_landmark_registration/0.1.0-2",
             "tool_shed_repository": {
-                "changeset_revision": "02aa2873e67d",
+                "changeset_revision": "a7a21b7ac7b4",
                 "name": "landmark_registration",
                 "owner": "imgteam",
                 "tool_shed": "toolshed.g2.bx.psu.edu"
             },
             "tool_state": "{\"algo_option\": {\"algo\": \"pwat\", \"__current_case__\": 2, \"fn_ptsmov\": {\"__class__\": \"ConnectedValue\"}}, \"fn_lmkfix\": {\"__class__\": \"ConnectedValue\"}, \"fn_lmkmov\": {\"__class__\": \"ConnectedValue\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
+            "tool_uuid": null,
             "tool_version": "0.1.0-2",
             "type": "tool",
-            "uuid": "54e319a3-b891-4e8f-9998-a8a0aef2b29e",
+            "uuid": "2f19d02b-2bbe-4172-a8a0-8d064dd2f861",
             "when": null,
             "workflow_outputs": []
         },
         "9": {
-            "annotation": "transformed coordinates of annotations in format directly readable by Zeiss LMD software (import elements)",
-            "content_id": "toolshed.g2.bx.psu.edu/repos/galaxyp/zeiss_lmd_converter/ZeissLMDconverter/2.0.4+galaxy0",
+            "annotation": "transformed coordinates of annotations are transformed into a text format which is directly readable by Zeiss LMD software (via import elements function)",
+            "content_id": "toolshed.g2.bx.psu.edu/repos/galaxyp/zeiss_lmd_converter/ZeissLMDconverter/2.0.5+galaxy1",
             "errors": null,
             "id": 9,
             "input_connections": {
@@ -477,23 +488,24 @@
                 "top": 256.06920440228083
             },
             "post_job_actions": {},
-            "tool_id": "toolshed.g2.bx.psu.edu/repos/galaxyp/zeiss_lmd_converter/ZeissLMDconverter/2.0.4+galaxy0",
+            "tool_id": "toolshed.g2.bx.psu.edu/repos/galaxyp/zeiss_lmd_converter/ZeissLMDconverter/2.0.5+galaxy1",
             "tool_shed_repository": {
-                "changeset_revision": "f17bc16fefcf",
+                "changeset_revision": "af1108535efe",
                 "name": "zeiss_lmd_converter",
                 "owner": "galaxyp",
                 "tool_shed": "toolshed.g2.bx.psu.edu"
             },
-            "tool_state": "{\"input\": {\"__class__\": \"ConnectedValue\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "2.0.4+galaxy0",
+            "tool_state": "{\"color_mappings\": [], \"input\": {\"__class__\": \"ConnectedValue\"}, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_uuid": null,
+            "tool_version": "2.0.5+galaxy1",
             "type": "tool",
-            "uuid": "03f42c0c-564f-49bb-909d-525c06177835",
+            "uuid": "dcf5cb32-6b8f-4caa-b224-73ec49c339cd",
             "when": null,
             "workflow_outputs": [
                 {
                     "label": "output",
                     "output_name": "output",
-                    "uuid": "38960f77-6201-4cd9-a3ea-9874e4913f07"
+                    "uuid": "7b37d262-2f7c-4461-9fb5-b5aaedc8226c"
                 }
             ]
         },
@@ -530,14 +542,15 @@
                 "tool_shed": "toolshed.g2.bx.psu.edu"
             },
             "tool_state": "{\"filename\": {\"add_name\": true, \"__current_case__\": 0, \"place_name\": \"same_multiple\"}, \"input_list\": {\"__class__\": \"ConnectedValue\"}, \"one_header\": true, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_uuid": null,
             "tool_version": "5.1.0",
             "type": "tool",
-            "uuid": "6617ab20-3cc4-4c16-b960-50006b4af19f",
+            "uuid": "a1c72233-0716-44f3-9f71-011990c2d5da",
             "when": null,
             "workflow_outputs": []
         },
         "11": {
-            "annotation": "",
+            "annotation": "The header (first 8 lines) is removed from all datasets",
             "content_id": "Remove beginning1",
             "errors": null,
             "id": 11,
@@ -547,12 +560,7 @@
                     "output_name": "output"
                 }
             },
-            "inputs": [
-                {
-                    "description": "runtime parameter for tool Remove beginning",
-                    "name": "input"
-                }
-            ],
+            "inputs": [],
             "label": null,
             "name": "Remove beginning",
             "outputs": [
@@ -567,15 +575,16 @@
             },
             "post_job_actions": {},
             "tool_id": "Remove beginning1",
-            "tool_state": "{\"input\": {\"__class__\": \"RuntimeValue\"}, \"num_lines\": \"8\", \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_state": "{\"input\": {\"__class__\": \"ConnectedValue\"}, \"num_lines\": \"8\", \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_uuid": null,
             "tool_version": "1.0.0",
             "type": "tool",
-            "uuid": "d7772079-24a3-4719-96a3-1687392595cb",
+            "uuid": "6f17719d-bbb9-4178-9637-c4992b47efb5",
             "when": null,
             "workflow_outputs": []
         },
         "12": {
-            "annotation": "",
+            "annotation": "This step takes the first dataset out of the collection",
             "content_id": "__EXTRACT_DATASET__",
             "errors": null,
             "id": 12,
@@ -585,12 +594,7 @@
                     "output_name": "output"
                 }
             },
-            "inputs": [
-                {
-                    "description": "runtime parameter for tool Extract dataset",
-                    "name": "input"
-                }
-            ],
+            "inputs": [],
             "label": null,
             "name": "Extract dataset",
             "outputs": [
@@ -613,10 +617,11 @@
                 }
             },
             "tool_id": "__EXTRACT_DATASET__",
-            "tool_state": "{\"input\": {\"__class__\": \"RuntimeValue\"}, \"which\": {\"which_dataset\": \"first\", \"__current_case__\": 0}, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_state": "{\"input\": {\"__class__\": \"ConnectedValue\"}, \"which\": {\"which_dataset\": \"first\", \"__current_case__\": 0}, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_uuid": null,
             "tool_version": "1.0.2",
             "type": "tool",
-            "uuid": "740c0da5-9bcc-4b54-ae9e-8a70d6ad0956",
+            "uuid": "e83111ba-a729-4804-8051-6ed519b28561",
             "when": null,
             "workflow_outputs": []
         },
@@ -653,20 +658,21 @@
                 "tool_shed": "toolshed.g2.bx.psu.edu"
             },
             "tool_state": "{\"adv\": {\"type_conditional\": {\"type_options\": \"points\", \"__current_case__\": 0, \"points\": {\"pointoptions\": \"default\", \"__current_case__\": 0}}, \"factor\": {\"factoring\": \"Single\", \"__current_case__\": 1, \"factorcol\": \"1\", \"colors\": \"Default\", \"colororder\": \"1\"}, \"axis_title_customization\": {\"axis_customization\": \"default\", \"__current_case__\": 0}, \"axis_text_customization\": {\"axis_customization\": \"default\", \"__current_case__\": 0}, \"plot_title_customization\": {\"axis_customization\": \"default\", \"__current_case__\": 0}, \"gridlinecust\": \"default\", \"transform\": \"none\", \"scaling\": {\"plot_scaling\": \"Automatic\", \"__current_case__\": 0}, \"theme\": \"bw\", \"legend\": \"yes\"}, \"cols\": {\"header\": \"yes\", \"__current_case__\": 0, \"xplot\": \"2\", \"yplot\": \"3\"}, \"input1\": {\"__class__\": \"ConnectedValue\"}, \"out\": {\"unit_output_dim\": \"in\", \"width_output_dim\": \"7.0\", \"height_output_dim\": \"7.0\", \"dpi_output_dim\": \"300.0\", \"additional_output_format\": \"none\"}, \"title\": \"Coordinates of regions\", \"xlab\": \"x\", \"ylab\": \"y\", \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_uuid": null,
             "tool_version": "3.5.1+galaxy2",
             "type": "tool",
-            "uuid": "ce797f88-2063-4c5c-8ad6-88ec3dcca6cd",
+            "uuid": "700d4bff-f67e-4550-8309-f63c873bb5f3",
             "when": null,
             "workflow_outputs": [
                 {
                     "label": "output1",
                     "output_name": "output1",
-                    "uuid": "a5522624-d0f8-47fa-aa64-825fd855e268"
+                    "uuid": "4fe3398c-184c-40f2-8c21-f0db1f74f328"
                 }
             ]
         },
         "14": {
-            "annotation": "",
+            "annotation": "After the header is removed this step combines all files into one file",
             "content_id": "toolshed.g2.bx.psu.edu/repos/nml/collapse_collections/collapse_dataset/5.1.0",
             "errors": null,
             "id": 14,
@@ -676,12 +682,7 @@
                     "output_name": "out_file1"
                 }
             },
-            "inputs": [
-                {
-                    "description": "runtime parameter for tool Collapse Collection",
-                    "name": "input_list"
-                }
-            ],
+            "inputs": [],
             "label": null,
             "name": "Collapse Collection",
             "outputs": [
@@ -702,15 +703,16 @@
                 "owner": "nml",
                 "tool_shed": "toolshed.g2.bx.psu.edu"
             },
-            "tool_state": "{\"filename\": {\"add_name\": false, \"__current_case__\": 1}, \"input_list\": {\"__class__\": \"RuntimeValue\"}, \"one_header\": false, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_state": "{\"filename\": {\"add_name\": false, \"__current_case__\": 1}, \"input_list\": {\"__class__\": \"ConnectedValue\"}, \"one_header\": false, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_uuid": null,
             "tool_version": "5.1.0",
             "type": "tool",
-            "uuid": "88ff6dd3-6e03-4379-b4d3-16cd30325b26",
+            "uuid": "55f1a9dd-863a-418a-8342-a5dc34ff86bf",
             "when": null,
             "workflow_outputs": []
         },
         "15": {
-            "annotation": "",
+            "annotation": "All datasets in the collections have the same header (first 8 lines) - here they are taken from the first file of the Galaxy collection and in the next step used as header for the merged files",
             "content_id": "Show beginning1",
             "errors": null,
             "id": 15,
@@ -720,12 +722,7 @@
                     "output_name": "output"
                 }
             },
-            "inputs": [
-                {
-                    "description": "runtime parameter for tool Select first",
-                    "name": "input"
-                }
-            ],
+            "inputs": [],
             "label": null,
             "name": "Select first",
             "outputs": [
@@ -740,15 +737,16 @@
             },
             "post_job_actions": {},
             "tool_id": "Show beginning1",
-            "tool_state": "{\"header\": false, \"input\": {\"__class__\": \"RuntimeValue\"}, \"lineNum\": \"8\", \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_state": "{\"header\": false, \"input\": {\"__class__\": \"ConnectedValue\"}, \"lineNum\": \"8\", \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_uuid": null,
             "tool_version": "1.0.2",
             "type": "tool",
-            "uuid": "9a3e2153-34fe-4d24-a11d-e311d104fbd1",
+            "uuid": "92d981f7-8e20-47cd-8fb4-5c7ad6a4e5c0",
             "when": null,
             "workflow_outputs": []
         },
         "16": {
-            "annotation": "all annotations in one file for Zeiss lmd import",
+            "annotation": "The header is added at the beginning of the merged file with all annotations. The resulting file contains all annotations for import into Zeiss LMD device",
             "content_id": "cat1",
             "errors": null,
             "id": 16,
@@ -762,14 +760,9 @@
                     "output_name": "output"
                 }
             },
-            "inputs": [
-                {
-                    "description": "runtime parameter for tool Concatenate datasets",
-                    "name": "input1"
-                }
-            ],
+            "inputs": [],
             "label": null,
-            "name": "Concatenate datasets",
+            "name": "Concatenate multiple datasets or collections",
             "outputs": [
                 {
                     "name": "out_file1",
@@ -777,26 +770,27 @@
                 }
             ],
             "position": {
-                "left": 2091.16392781983,
-                "top": 291.9664142004329
+                "left": 2091.1666259765625,
+                "top": 251.9666748046875
             },
             "post_job_actions": {},
             "tool_id": "cat1",
-            "tool_state": "{\"input1\": {\"__class__\": \"RuntimeValue\"}, \"queries\": [{\"__index__\": 0, \"input2\": {\"__class__\": \"RuntimeValue\"}}], \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_state": "{\"input1\": {\"__class__\": \"ConnectedValue\"}, \"queries\": [{\"__index__\": 0, \"input2\": {\"__class__\": \"ConnectedValue\"}}], \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_uuid": null,
             "tool_version": "1.0.0",
             "type": "tool",
-            "uuid": "4f5bda12-5a0f-405b-b688-3f27420be9ab",
+            "uuid": "a4bcb8d7-aac1-495e-9c3a-17d5cb8c7fee",
             "when": null,
             "workflow_outputs": [
                 {
                     "label": "out_file1",
                     "output_name": "out_file1",
-                    "uuid": "b37dcb51-8d16-44b4-8851-bdc1411199fb"
+                    "uuid": "cde25788-d460-4e37-b88d-f8f576095d64"
                 }
             ]
         }
     },
     "tags": [],
-    "uuid": "d1bafac3-9564-4674-ae44-db94b199d075",
-    "version": 12
+    "uuid": "219baee4-e24d-4e44-a62c-cf3acc368b9c",
+    "version": 2
 }
